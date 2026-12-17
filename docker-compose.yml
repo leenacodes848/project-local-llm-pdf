@@ -1,0 +1,36 @@
+services:
+  localai:
+    image: localai/localai:v2.25.0-ffmpeg-core
+    ports:
+      - "127.0.0.1:8080:8080"   # reachable from this computer only
+    environment:
+      LOCALAI_LOG_LEVEL: info
+      LOCALAI_MODELS_PATH: /models
+    volumes:
+      - ./models:/models
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/readyz"]
+      start_period: 60m         # time allowed for the first model download
+      start_interval: 5s        # check often while starting
+      interval: 30s             # then check every 30 seconds
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "4"             # match `threads` in the model YAML
+          memory: 8g
+
+  client:
+    build: .
+    environment:
+      LLM_API_BASE: http://localai:8080/v1
+    depends_on:
+      localai:
+        condition: service_healthy
+    restart: "no"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
