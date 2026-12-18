@@ -2,7 +2,7 @@ name: phi-3.5-mini-instruct
 backend: llama-cpp
 
 parameters:
-  model: Phi-3.5-mini-instruct-Q6_K.gguf
+  model: Phi-3.5-mini-instruct-Q4_K_M.gguf
 
 context_size: 4096
 threads: 4        # your physical core count
@@ -10,5 +10,5 @@ gpu_layers: 0     # CPU only; remove this line if using a GPU
 f16: true
 
 download_files:
-  - filename: Phi-3.5-mini-instruct-Q6_K.gguf
-    uri: https://huggingface.co/bartowski/Phi-3.5-mini-instruct-GGUF/resolve/main/Phi-3.5-mini-instruct-Q6_K.gguf
+  - filename: Phi-3.5-mini-instruct-Q4_K_M.gguf
+    uri: https://huggingface.co/bartowski/Phi-3.5-mini-instruct-GGUF/resolve/main/Phi-3.5-mini-instruct-Q4_K_M.gguf

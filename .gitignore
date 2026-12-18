@@ -1,1 +1,4 @@
 models/*.gguf*
+local/
+.venv/
+.DS_Store

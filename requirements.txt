@@ -1,1 +1,7 @@
 requests==2.34.2
+fastembed==0.10.0
+qdrant-client==1.20.1
+langchain-text-splitters==1.2.0
+pypdfium2==5.15.2
+pytesseract==0.3.13
+pillow==13.0.0
